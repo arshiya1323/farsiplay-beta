@@ -42,7 +42,7 @@ jobs:
           EXPECTED_SHA: ${{ inputs.expected_sha256 }}
         run: |
           python3 -m pip install -q gdown
-          gdown --id "$DRIVE_ID" -O "/tmp/$FILENAME"
+          gdown "$DRIVE_ID" -O "/tmp/$FILENAME"
           ACTUAL_SHA=$(sha256sum "/tmp/$FILENAME" | awk '{print $1}')
           echo "Downloaded size: $(stat -c%s "/tmp/$FILENAME") bytes"
           echo "Actual SHA-256:   $ACTUAL_SHA"
